@@ -182,9 +182,10 @@ public class ReportCardLatexBuilder(string templatesPath, string outPath, string
             return " & & ";
         }
 
-        label ??= GradeEntity.getLabelByGrade((decimal)grade);
+        var roundedGrade = Math.Round(grade.Value, 0, MidpointRounding.AwayFromZero);
+        label ??= GradeEntity.getLabelByGrade(roundedGrade);
         
-        return $" & {{\\footnotesize {label}}} & {{\\footnotesize {grade:F2}}}";
+        return $" & {{\\footnotesize {label}}} & {{\\footnotesize {roundedGrade:0}}}";
     }
 
     public class Builder

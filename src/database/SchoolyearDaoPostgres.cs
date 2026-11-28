@@ -41,7 +41,7 @@ public class SchoolyearDaoPostgres(PostgresContext context)
         return await getByLabel(DateTime.Now.Year);
     }
 
-    private static int newOrCurrentLabel() => DateTime.Today.Month > 10 ? DateTime.Today.Year + 1 : DateTime.Today.Year;
+    private static int newOrCurrentLabel() => DateTime.Today.Month >= 9 ? DateTime.Today.Year + 1 : DateTime.Today.Year;
 
     public async Task<SchoolyearEntity> getCurrentOrNew()
     {
@@ -77,9 +77,9 @@ public class SchoolyearDaoPostgres(PostgresContext context)
 
     public async Task<SchoolyearEntity> createNewOrFail()
     {
-        if (DateTime.Today.Month < 11)
+        if (DateTime.Today.Month < 9)
         {
-            throw new ConflictException("The new schoolyear cannot be created on this date. The start date is november 1st.");
+            throw new ConflictException("The new schoolyear cannot be created on this date. The start date is september 1st.");
         }
         
         await checkNewSchoolyearCreated();
